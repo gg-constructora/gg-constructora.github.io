@@ -1,10 +1,7 @@
 backend:
-  name: github
-  repo: gg-constructora/gg-constructora.github.io
+  name: turbo-github
+  turbo_site_id: 683bbbf1-3d3c-452d-baaa-42f7286eb8a8
   branch: main
-  # El panel se sirve desde GitHub Pages; este dominio le dice a Netlify
-  # qué proyecto tiene las credenciales OAuth instaladas.
-  site_domain: gg-constructora-github-io.netlify.app
 
 # URL pública del sitio (para la vista previa)
 site_url: https://gg-constructora.github.io
