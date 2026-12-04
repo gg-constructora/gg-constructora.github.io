@@ -33,6 +33,14 @@
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 
   <script>
+    /* Ocultar la pantalla de carga cuando el CMS ya está listo */
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        var l = document.getElementById("loading");
+        if (l) { l.style.transition = "opacity .4s"; l.style.opacity = "0"; setTimeout(function () { l.style.display = "none"; }, 400); }
+      }, 300);
+    });
+
     /* Vista previa del proyecto con la tarjeta del sitio (mismo estilo) */
     const h = window.h || (window.React && window.React.createElement);
     const CMS = window.CMS;
