@@ -77,7 +77,7 @@ writeFileSync(join(dataDir, "proyectos.json"), JSON.stringify(proyectos, null, 2
 /* ---- dist/ para GitHub Pages ---- */
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(distDir, { recursive: true });
-for (const item of ["index.html", "404.html", "assets", "robots.txt"]) {
+for (const item of ["index.html", "404.html", "assets", "admin", "robots.txt"]) {
   const src = join(root, item);
   if (existsSync(src)) cpSync(src, join(distDir, item), { recursive: true });
 }

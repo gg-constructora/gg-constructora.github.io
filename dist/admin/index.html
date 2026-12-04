@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de administración — GG Constructora</title>
+  <style>
+    body { margin: 0; }
+    .loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: linear-gradient(160deg, #005890, #0A344E);
+      color: #fff; font-family: "DM Sans", sans-serif;
+    }
+    .loading img { width: 90px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.4)); }
+    .loading p { letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: #BFE9EF; }
+    .spinner {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.25); border-top-color: #D89058;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <img src="/assets/img/gg-logo-white.png" alt="GG Constructora">
+    <div class="spinner"></div>
+    <p>Cargando panel…</p>
+  </div>
+
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+  <script>
+    /* Vista previa del proyecto con la tarjeta del sitio (mismo estilo) */
+    const h = window.h || (window.React && window.React.createElement);
+    const CMS = window.CMS;
+    if (CMS && h) {
+      CMS.registerPreviewTemplate("proyectos", function (props) {
+        const entry = props.entry;
+        const titulo = entry.getIn(["data", "titulo"]) || "Nuevo proyecto";
+        const categoria = entry.getIn(["data", "categoria"]) || "Otros";
+        const descripcion = entry.getIn(["data", "descripcion"]) || "";
+        const portada = entry.getIn(["data", "portada"]) || "";
+        return h(
+          "article",
+          {
+            style: {
+              position: "relative", borderRadius: 18, overflow: "hidden",
+              boxShadow: "0 8px 24px rgba(0,88,144,.1)", fontFamily: "'DM Sans', sans-serif",
+              background: "linear-gradient(150deg, #2B98AB, #005890)", color: "#fff",
+              maxWidth: 420, margin: "0 auto",
+            },
+          },
+          portada
+            ? h("img", { src: String(portada), alt: titulo, style: { width: "100%", aspectRatio: "4 / 3", objectFit: "cover" } })
+            : h("img", { src: "/assets/img/gg-logo-white.png", alt: "", style: { width: "100%", aspectRatio: "4 / 3", objectFit: "contain", padding: "22%" } }),
+          h(
+            "div",
+            { style: { padding: "1.4rem 1.2rem 1.1rem", background: "linear-gradient(180deg, transparent, rgba(3,26,38,.9))", position: "absolute", left: 0, right: 0, bottom: 0 } },
+            h("span", { style: { display: "inline-block", background: "#D89058", color: "#1F3B49", fontFamily: "Montserrat", fontWeight: 700, fontSize: ".68rem", letterSpacing: ".08em", textTransform: "uppercase", padding: ".28rem .7rem", borderRadius: 999 } }, String(categoria)),
+            h("h3", { style: { fontFamily: "Montserrat", fontSize: "1.05rem", margin: ".5rem 0 .2rem" } }, String(titulo)),
+            descripcion ? h("p", { style: { fontSize: ".88rem", color: "#C9E2E8", margin: 0 } }, String(descripcion)) : null
+          )
+        );
+      });
+    }
+  </script>
+</body>
+</html>

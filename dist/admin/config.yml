@@ -1,0 +1,193 @@
+backend:
+  name: github
+  repo: gg-constructora/gg-constructora.github.io
+  branch: main
+  # El panel se sirve desde GitHub Pages; este dominio le dice a Netlify
+  # qué proyecto tiene las credenciales OAuth instaladas.
+  site_domain: gg-constructora-github-io.netlify.app
+
+# URL pública del sitio (para la vista previa)
+site_url: https://gg-constructora.github.io
+display_url: https://gg-constructora.github.io
+
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+
+logo_url: /assets/img/gg-logo-color.png
+locale: es
+
+# Sin workflow editorial: al publicar se hace commit directo a main
+publish_mode: simple
+
+collections:
+  # ----------------------------------------------------------
+  # 1) TEXTOS DE LA PÁGINA
+  # ----------------------------------------------------------
+  - name: sitio
+    label: "Inicio — textos"
+    label_singular: "texto"
+    delete: false
+    editor:
+      preview: true
+    files:
+      - name: textos
+        label: "Textos de la página"
+        file: content/sitio.json
+        fields:
+          - { label: "Claim (hero)", name: claim, widget: string, hint: "Texto grande del inicio. Ej.: CAPACIDAD PARA CONSTRUIR. VISIÓN PARA TRANSFORMAR." }
+          - { label: "Frase bajo el claim", name: slogan, widget: string, required: false }
+          - { label: "Foto del hero (opcional)", name: heroImagen, widget: image, required: false, hint: "Opcional. Si se sube una foto, se usa de fondo del inicio." }
+          - { label: "Descripción de la foto del hero", name: heroAlt, widget: string, required: false }
+          - { label: "Tagline", name: tagline, widget: string, hint: "Ej.: Tu aliado confiable en construcción y desarrollo." }
+          - { label: "Título sección Quiénes somos", name: quienesSomosTitulo, widget: string }
+          - { label: "Texto Quiénes somos", name: quienesSomos, widget: text }
+          - { label: "Foto Quiénes somos (opcional)", name: quienesSomosImagen, widget: image, required: false }
+          - { label: "Título Por qué elegirnos", name: porQueTitulo, widget: string }
+          - label: "Por qué elegirnos (tarjetas)"
+            name: porQue
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Texto", name: texto, widget: text }
+          - { label: "Título Nuestra experiencia", name: experienciaTitulo, widget: string }
+          - { label: "Introducción Nuestra experiencia", name: experienciaIntro, widget: text }
+          - label: "Nuestra experiencia (3 items numerados)"
+            name: experiencia
+            widget: list
+            max: 3
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Texto", name: texto, widget: text }
+          - { label: "Título Misión", name: misionTitulo, widget: string }
+          - label: "Misión (lista de puntos)"
+            name: mision
+            widget: list
+            fields:
+              - { label: "Punto", name: punto, widget: string }
+          - { label: "Título Visión", name: visionTitulo, widget: string }
+          - { label: "Texto Visión", name: vision, widget: text }
+          - { label: "Texto del proceso constructivo", name: procesoTexto, widget: text }
+          - { label: "Título Propuesta para empresas", name: propuestaTitulo, widget: string }
+          - { label: "Introducción Propuesta", name: propuestaIntro, widget: text }
+          - label: "Propuesta para empresas (6 pilares)"
+            name: propuesta
+            widget: list
+            max: 6
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Texto", name: texto, widget: text }
+          - { label: "Título sección Proyectos", name: proyectosTitulo, widget: string }
+          - { label: "Intro sección Proyectos", name: proyectosIntro, widget: text }
+          - { label: "Título banner final (CTA)", name: ctaTitulo, widget: string }
+          - { label: "Texto banner final", name: ctaTexto, widget: text }
+          - { label: "Título sección Contacto", name: contactoTitulo, widget: string }
+
+  # ----------------------------------------------------------
+  # 2) DATOS DE CONTACTO
+  # ----------------------------------------------------------
+  - name: contacto
+    label: "Contacto"
+    label_singular: "contacto"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: datos
+        label: "Datos de contacto"
+        file: content/contacto.json
+        fields:
+          - { label: "Teléfono principal (visible)", name: telefonoPrincipal, widget: string, hint: "Como se ve: ej. 3624-850850" }
+          - { label: "Teléfono principal (link)", name: telefonoPrincipalHref, widget: string, hint: "Formato de enlace: tel:+543624850850" }
+          - { label: "Teléfono adicional (visible)", name: telefonoAdicional, widget: string, required: false }
+          - { label: "Teléfono adicional (link)", name: telefonoAdicionalHref, widget: string, required: false }
+          - { label: "WhatsApp (visible)", name: whatsapp, widget: string, required: false, hint: "Ej.: +54 9 3624 850850" }
+          - { label: "WhatsApp (link)", name: whatsappHref, widget: string, required: false, hint: "Ej.: https://wa.me/5493624850850" }
+          - { label: "Email", name: email, widget: string }
+          - { label: "Dirección", name: direccion, widget: string }
+          - { label: "Horario (opcional)", name: horario, widget: string, required: false }
+          - { label: "Instagram (opcional)", name: instagram, widget: string, required: false, hint: "URL completa https://instagram.com/usuario" }
+          - { label: "Facebook (opcional)", name: facebook, widget: string, required: false }
+          - { label: "Link del mapa", name: mapaUrl, widget: string, hint: "URL de Google Maps con &output=embed" }
+
+  # ----------------------------------------------------------
+  # 3) SERVICIOS
+  # ----------------------------------------------------------
+  - name: servicios
+    label: "Servicios"
+    label_singular: "servicio"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: lista
+        label: "Lista de servicios"
+        file: content/servicios.json
+        fields:
+          - label: "Servicios"
+            name: servicios
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Descripción corta", name: texto, widget: text }
+              - label: "Ícono"
+                name: icono
+                widget: select
+                options:
+                  - { label: "Edificio (infraestructura)", value: edificio }
+                  - { label: "Martillo (refacciones)", value: martillo }
+                  - { label: "Rodillo (pintura)", value: rodillo }
+                  - { label: "Pared (durlock/cielorrasos)", value: pared }
+                  - { label: "Piso (revestimientos)", value: piso }
+                  - { label: "Rayo (eléctrica)", value: rayo }
+                  - { label: "Escoba (limpieza)", value: escoba }
+                  - { label: "Planta (paisajismo)", value: planta }
+                  - { label: "Llave (otros)", value: llave }
+                default: llave
+
+  # ----------------------------------------------------------
+  # 4) PROYECTOS (GALERÍA)
+  # ----------------------------------------------------------
+  - name: proyectos
+    label: "Proyectos"
+    label_singular: "Proyecto"
+    folder: content/proyectos
+    create: true
+    slug: "{{slug}}"
+    extension: json
+    format: json
+    sortable_fields: ["orden"]
+    sortable_fields_default: { fields: ["orden"], order: "ascending" }
+    editor:
+      preview: true
+    fields:
+      - { label: "Título", name: titulo, widget: string }
+      - label: "Categoría"
+        name: categoria
+        widget: select
+        default: "Obra nueva"
+        options:
+          - "Obra nueva"
+          - "Refacciones"
+          - "Pintura"
+          - "Durlock y cielorrasos"
+          - "Pisos y revestimientos"
+          - "Electricidad"
+          - "Paisajismo"
+          - "Otros"
+      - { label: "Orden", name: orden, widget: number, default: 100, hint: "Número menor = aparece antes. Podés reordenar arrastrando en la lista." }
+      - { label: "Fecha", name: fecha, widget: date, format: "YYYY-MM-DD" }
+      - { label: "Ubicación (opcional)", name: ubicacion, widget: string, required: false }
+      - { label: "Descripción", name: descripcion, widget: text, required: false }
+      - { label: "Foto de portada", name: portada, widget: image, hint: "Se recorta automáticamente a 4:3. Ideal 1200×900 px, menos de 2 MB." }
+      - label: "Galería (fotos adicionales)"
+        name: galeria
+        widget: list
+        required: false
+        summary: "Foto {{index}}"
+        fields:
+          - { label: "Imagen", name: imagen, widget: image }
+      - { label: "Destacado", name: destacado, widget: boolean, default: false, hint: "Por ahora solo informativo." }

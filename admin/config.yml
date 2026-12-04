@@ -2,6 +2,9 @@ backend:
   name: github
   repo: gg-constructora/gg-constructora.github.io
   branch: main
+  # El panel se sirve desde GitHub Pages; este dominio le dice a Netlify
+  # qué proyecto tiene las credenciales OAuth instaladas.
+  site_domain: gg-constructora-github-io.netlify.app
 
 # URL pública del sitio (para la vista previa)
 site_url: https://gg-constructora.github.io
