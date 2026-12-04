@@ -1,0 +1,49 @@
+{
+  "servicios": [
+    {
+      "titulo": "Construcción de infraestructuras",
+      "texto": "Obras comerciales, residenciales e industriales.",
+      "icono": "edificio"
+    },
+    {
+      "titulo": "Refacciones y ampliaciones",
+      "texto": "Ponemos en valor lo que ya tenés.",
+      "icono": "martillo"
+    },
+    {
+      "titulo": "Pintura y terminaciones profesionales",
+      "texto": "Acabados prolijos y duraderos.",
+      "icono": "rodillo"
+    },
+    {
+      "titulo": "Durlock, cielorrasos y tabiques acústicos",
+      "texto": "Soluciones en seco de rápida ejecución.",
+      "icono": "pared"
+    },
+    {
+      "titulo": "Revestimientos: pisos cerámicos y porcelanatos",
+      "texto": "Instalación de precisión con terminaciones impecables.",
+      "icono": "piso"
+    },
+    {
+      "titulo": "Instalaciones eléctricas e iluminación",
+      "texto": "Instalaciones seguras y eficientes.",
+      "icono": "rayo"
+    },
+    {
+      "titulo": "Limpieza y mantenimiento de oficinas y estructuras",
+      "texto": "Cuidado y optimización continua.",
+      "icono": "escoba"
+    },
+    {
+      "titulo": "Paisajismo: diseño y ejecución de espacios naturales",
+      "texto": "Espacios funcionales y estéticos.",
+      "icono": "planta"
+    },
+    {
+      "titulo": "Otros trabajos de construcción",
+      "texto": "Nos adaptamos a lo que necesitás.",
+      "icono": "llave"
+    }
+  ]
+}

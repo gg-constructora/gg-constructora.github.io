@@ -1,0 +1,89 @@
+{
+  "claim": "CAPACIDAD PARA CONSTRUIR. VISIÓN PARA TRANSFORMAR.",
+  "slogan": "Espacios que hacen la diferencia",
+  "heroImagen": "",
+  "heroAlt": "Foto principal de la empresa",
+  "tagline": "Tu aliado confiable en construcción y desarrollo.",
+  "quienesSomosTitulo": "Quiénes somos",
+  "quienesSomos": "Somos una empresa dedicada a la gestión, cuidado y optimización de infraestructuras comerciales, residenciales y particulares. Centralizamos todas las soluciones de reparación, prevención y limpieza en un solo proveedor, garantizando rapidez y calidad.",
+  "quienesSomosImagen": "",
+  "porQueTitulo": "¿Por qué elegirnos?",
+  "porQue": [
+    {
+      "titulo": "Experiencia de confianza",
+      "texto": "Gama completa en servicios de construcción."
+    },
+    {
+      "titulo": "Pensamiento innovador",
+      "texto": "Enfoques creativos para resolver desafíos complejos."
+    },
+    {
+      "titulo": "Orientado a resultados",
+      "texto": "Proceso diseñado para ofrecer eficacia, transparencia y resultados."
+    },
+    {
+      "titulo": "Compromiso con el cliente",
+      "texto": "Monitoreo continuo para garantizar el cumplimiento de los estándares y requisitos planteados."
+    }
+  ],
+  "experienciaTitulo": "Nuestra experiencia",
+  "experienciaIntro": "Ofrecemos una gama completa de servicios de construcción diseñados para respaldar proyectos en diferentes industrias.",
+  "experiencia": [
+    {
+      "titulo": "Obra nueva con capacidad propia",
+      "texto": "Construimos desde cero con equipos propios y dirección técnica."
+    },
+    {
+      "titulo": "Transformamos y ponemos en valor lo que ya tenés",
+      "texto": "Refacciones y ampliaciones que revalorizan tu propiedad."
+    },
+    {
+      "titulo": "Proyectos inteligentes",
+      "texto": "Optimizamos espacios, costos y calidad en cada decisión."
+    }
+  ],
+  "misionTitulo": "Nuestra misión",
+  "mision": [
+    { "punto": "Ofrecer productos y servicios de alta calidad." },
+    { "punto": "Construir relaciones duraderas con clientes y socios." },
+    { "punto": "Adoptar la innovación y la mejora continua." },
+    { "punto": "Crear valor sostenible." }
+  ],
+  "visionTitulo": "Nuestra visión",
+  "vision": "Convertirnos en un líder de confianza en el sector, creando valor sostenible y construyendo un futuro mejor a través de la innovación y la excelencia.",
+  "procesoTexto": "Nuestro proceso constructivo está diseñado para ofrecer eficiencia, transparencia y resultados previsibles. Cada fase se planifica y ejecuta cuidadosamente, con una comunicación clara entre todas las partes involucradas.",
+  "propuestaTitulo": "Propuesta para empresas",
+  "propuestaIntro": "Implementamos procedimientos rigurosos y un monitoreo continuo para garantizar que cada proyecto cumpla con los estándares de la industria y los requisitos normativos.",
+  "propuesta": [
+    {
+      "titulo": "Equipo técnico especializado y matriculado",
+      "texto": "Profesionales habilitados en cada especialidad."
+    },
+    {
+      "titulo": "Presupuesto claro sin sobrecostos",
+      "texto": "Transparencia total en cada etapa."
+    },
+    {
+      "titulo": "Atención prioritaria y respuesta rápida",
+      "texto": "Estamos cuando nos necesitás."
+    },
+    {
+      "titulo": "Garantía de calidad en cada trabajo",
+      "texto": "Control de estándares en todo el proceso."
+    },
+    {
+      "titulo": "Planificación y cumplimiento de plazos",
+      "texto": "Cronogramas reales que se cumplen."
+    },
+    {
+      "titulo": "Factura de materiales de primera calidad",
+      "texto": "Materiales certificados y documentados."
+    }
+  ],
+  "serviciosTitulo": "Nuestros servicios",
+  "proyectosTitulo": "Proyectos",
+  "proyectosIntro": "Una selección de trabajos que reflejan nuestro compromiso con la calidad.",
+  "ctaTitulo": "CONSTRUYE CON CONFIANZA",
+  "ctaTexto": "Asociate con nosotros para soluciones constructivas confiables y a tu medida. Construcción de calidad con precisión, eficiencia y confianza.",
+  "contactoTitulo": "Contactanos"
+}
