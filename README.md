@@ -2,10 +2,10 @@
 
 Sitio de presentación de **GG Constructora** (Resistencia, Chaco) publicado en
 **GitHub Pages** con panel de administración privado basado en
-**Decap CMS + Netlify Identity**.
+**Decap CMS + login con cuenta de GitHub**.
 
 - 🌐 Sitio público: <https://gg-constructora.github.io>
-- 🔐 Panel admin: `<https://TU-SITIO-NETLIFY.netlify.app/admin/>` (solo con usuario invitado)
+- 🔐 Panel admin: <https://gg-constructora-github-io.netlify.app/admin/> (solo con cuenta de GitHub autorizada)
 
 ---
 
@@ -25,11 +25,11 @@ Sitio de presentación de **GG Constructora** (Resistencia, Chaco) publicado en
 ## 1. Cómo funciona (arquitectura)
 
 ```
-┌──────────────┐   edita    ┌───────────────┐   commit   ┌──────────────┐
-│ Administrador│ ─────────► │  Decap CMS    │ ─────────► │ Repo GitHub  │
-│ (navegador)  │            │ (Netlify)     │  Gateway   │  rama main   │
-└──────┬───────┘            └──────┬────────┘            └──────┬───────┘
-       │ login (email/contraseña)  │ Identity (usuarios/roles)  │
+┌──────────────┐   edita    ┌───────────────┐  commit   ┌──────────────┐
+│ Administrador│ ─────────► │  Decap CMS    │ ────────► │ Repo GitHub  │
+│ (navegador)  │            │  (panel web)  │           │  rama main   │
+└──────┬───────┘            └──────┬────────┘           └──────┬───────┘
+       │ login con cuenta GitHub   │ OAuth de Netlify           │
        └───────────────────────────┘                            ▼
                                                 GitHub Actions (build datos)
                                                               │
@@ -39,12 +39,13 @@ Sitio de presentación de **GG Constructora** (Resistencia, Chaco) publicado en
 
 - **GitHub** guarda TODO el contenido (textos, fotos, proyectos) con historial
   de cambios. Si algo se borra por error, se puede revertir.
-- **Netlify Identity** maneja los usuarios del panel (email + contraseña +
-  roles). No se guarda ninguna contraseña en el repositorio.
+- **El login es con la cuenta de GitHub** de cada persona. Decap CMS verifica
+  que la persona tenga acceso de escritura al repositorio; si no lo tiene, no
+  entra. No se guarda ninguna contraseña en el sitio.
+- **Netlify** solo facilita el login (proxy OAuth) y sirve el panel en su
+  dominio. (Ya no se usa Git Gateway: Netlify lo descontinuó.)
 - **GitHub Actions** convierte el contenido del panel en los datos que lee la
   web y publica en Pages. Tarda ~1 minuto por cambio.
-- **El panel vive en Netlify** (no en Pages) para que el login sea seguro y
-  sencillo. El visitante nunca ve el panel.
 
 > ⚠️ El repositorio es **público** (GitHub Pages lo requiere en plan free).
 > Nunca subas acá contraseñas, tokens o datos privados. El contenido del sitio
@@ -54,43 +55,46 @@ Sitio de presentación de **GG Constructora** (Resistencia, Chaco) publicado en
 
 ## 2. Configuración inicial (una sola vez)
 
-### 2.1 — GitHub (ya hecho si seguiste la guía de instalación)
+### 2.1 — GitHub (ya hecho)
 
 - Repo creado: `gg-constructora.github.io`
-- Pages activo con fuente *GitHub Actions* (lo despliega el workflow `.github/workflows/pages.yml` automáticamente en cada commit).
+- Pages activo con *GitHub Actions* (lo despliega el workflow
+  `.github/workflows/pages.yml` en cada commit).
 
-### 2.2 — Crear el sitio en Netlify
+### 2.2 — Crear la app OAuth en GitHub
 
-1. Entrá a <https://app.netlify.com> y registrate con tu email (o con GitHub).
-2. Click en **Add new site → Import an existing project**.
-3. Conectá **GitHub** y elegí el repo `gg-constructora.github.io`.
-4. Dejá los valores por defecto (build command `node scripts/build-data.mjs`,
-   publish directory `.`) y click en **Deploy site**.
-5. Anotá el nombre del sitio (ej. `gg-constructora.netlify.app`). Ese es el
-   dominio del **panel**.
+1. Entrá a <https://github.com/settings/developers> → **OAuth Apps** →
+   **New OAuth App**.
+2. Completá:
+   - **Application name:** `GG Constructora Panel`
+   - **Homepage URL:** `https://gg-constructora-github-io.netlify.app`
+   - **Authorization callback URL:** `https://api.netlify.com/auth/done`
+3. Click **Register application**.
+4. Copiá el **Client ID** y luego click **Generate a new client secret** y
+   copiá el **Client secret** (se muestra una sola vez).
 
-### 2.3 — Activar Identity (usuarios)
+### 2.3 — Instalar el proveedor OAuth en Netlify
 
-1. En el panel de Netlify, entrá a **Site configuration → Identity**.
-2. Click en **Enable Identity**.
-3. En **Registration → Registration preferences**, elegí **Invite only**.
-   (Así nadie que no esté invitado puede crearse cuenta.)
-4. En **Services → Git Gateway**, click en **Enable Git Gateway**.
-   (Esto permite que el CMS escriba cambios en GitHub.)
+1. En Netlify, abrí tu proyecto `gg-constructora-github-io`.
+2. Andá a **Project configuration → Access & security → OAuth →
+   Authentication providers**.
+3. Click **Install provider** (GitHub).
+4. Pegá el **Client ID** y el **Client secret** de GitHub → **Install**.
 
-### 2.4 — Invitar al primer administrador
+### 2.4 — Hacer público el proyecto Netlify (importante)
 
-1. En **Identity**, click en **Invite users**.
-2. Escribí el email del administrador y click **Send invite**.
-3. Ese usuario recibe un mail: abrirlo, poner su contraseña, listo.
-4. Para asignar el rol **admin**: en Identity, click en el usuario → se ve un
-   menú desplegable con los roles. Elegí **admin**.
+Los proyectos nuevos de Netlify nacen **privados** (solo los ve el dueño).
+Para que el panel y el login funcionen para otras personas:
+
+1. En la pantalla del proyecto buscá **Make public** (o en Project
+   configuration → General → Visitor access).
+2. Confirmá. (No hay riesgo: esta copia muestra lo mismo que la web pública.)
 
 ### 2.5 — Probar el panel
 
-1. Abrí `https://TU-SITIO.netlify.app/admin/`
-2. Login con el usuario invitado.
-3. Editá algo, click **Publish** y esperá ~1 minuto.
+1. Abrí <https://gg-constructora-github-io.netlify.app/admin/>
+2. Click **Login with GitHub** → autorizá la app.
+3. Editá algo, click **Publish**, esperá ~1 minuto.
 4. Verificá el cambio en <https://gg-constructora.github.io>.
 
 ---
@@ -147,23 +151,27 @@ El sitio está preparado para que las fotos "entren" solas al diseño:
 
 ## 5. Gestión de usuarios del panel
 
-Los usuarios se gestionan en **Netlify → Identity** (no en el panel del CMS).
+Los usuarios del panel son **cuentas de GitHub con acceso al repositorio**.
+Se gestionan en el repo: <https://github.com/gg-constructora/gg-constructora.github.io/settings/access>
 
-| Rol | Permisos |
+| Rol en el repo | Qué puede hacer |
 |---|---|
-| **admin** | Editar todo + invitar/eliminar usuarios y cambiar roles. |
-| **editor** | Editar contenido y subir fotos, pero NO gestiona usuarios. |
+| **Admin** | Todo: editar contenido + gestionar usuarios del repo. |
+| **Write** (editor) | Entrar al panel y publicar contenido, pero NO gestiona usuarios. |
 
-**Invitar un usuario nuevo**
+**Dar acceso a una persona nueva:**
 
-1. Netlify → Identity → **Invite users** → email → send.
-2. La persona recibe un mail para crear su contraseña.
-3. Asignale el rol (admin o editor) desde la lista de usuarios.
+1. Que la persona se cree una cuenta de GitHub (gratis) si no tiene.
+2. En el repo → **Settings → Collaborators → Add people**.
+3. Escribí su usuario o email → elegí rol **Write** → **Add**.
+4. La persona recibe una invitación por mail; al aceptarla ya puede entrar al
+   panel con "Login with GitHub".
 
-**Quitar un usuario:** Identity → usuario → **… → Remove**.
+**Quitar el acceso:** Settings → Collaborators → click en la persona →
+**Remove**.
 
-> El rol se asigna a mano después de la invitación: por defecto nadie entra
-> como admin.
+> El dueño de la cuenta `gg-constructora` es el administrador principal: solo
+> él puede invitar y quitar usuarios.
 
 ---
 
@@ -184,8 +192,9 @@ Los usuarios se gestionan en **Netlify → Identity** (no en el panel del CMS).
 
 | Problema | Solución |
 |---|---|
-| No me llega el mail de invitación | Revisar spam. Reenviar desde Identity → Resend invite. |
-| "No se pudo autenticar" en el panel | Cerrar sesión (avatar → Log out) y volver a entrar. |
+| Al entrar al panel me dice que no tengo acceso | Tu cuenta de GitHub no tiene rol Admin/Write en el repo (ver sección 5). |
+| No me carga el panel desde Netlify | Verificá que el proyecto esté **público** (sección 2.4). |
+| Al loguearme falla el OAuth | Revisá que el Client ID/Secret estén instalados en Netlify (sección 2.3) y que el callback sea `https://api.netlify.com/auth/done`. |
 | No veo los cambios en la web | Esperar 1 min, recargar con Ctrl+Shift+R, revisar pestaña Actions del repo. |
 | Al publicar aparece un error | Revisar que el título del proyecto no esté vacío y que las fotos pesen menos de 2 MB. |
 | Subí una foto gigante y no aparece | Reducirla (1200 px, < 2 MB) y volver a publicar. |
@@ -217,7 +226,7 @@ gg-constructora.github.io/
 ├─ admin/                      # panel (config + pantalla de login)
 ├─ scripts/build-data.mjs      # build de datos (sin dependencias)
 ├─ .github/workflows/pages.yml # CI: build + deploy a Pages
-├─ netlify.toml                # Netlify: identity + gateway + admin
+├─ netlify.toml                # Netlify: build + hosting del panel
 └─ README.md                   # esta guía
 ```
 
@@ -251,3 +260,6 @@ Tipografías: **Montserrat** (títulos) + **DM Sans** (texto), vía Google Fonts
 - Las categorías de proyectos están definidas en **dos lugares** (mantener
   sincronizados si se agrega una):
   `admin/config.yml` y `assets/js/main.js` (`CATEGORIAS`).
+- El backend de Decap es `github` con el proxy OAuth de Netlify
+  (`base_url` por defecto `api.netlify.com`). No requiere Git Gateway ni
+  Identity.

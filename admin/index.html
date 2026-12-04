@@ -31,20 +31,8 @@
   </div>
 
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
   <script>
-    /* Redirección post-login: recargar para que Decap vea la sesión */
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", (user) => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-
     /* Vista previa del proyecto con la tarjeta del sitio (mismo estilo) */
     const h = window.h || (window.React && window.React.createElement);
     const CMS = window.CMS;

@@ -1,7 +1,7 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: gg-constructora/gg-constructora.github.io
   branch: main
-  squash_merges: true
 
 # URL pública del sitio (para la vista previa)
 site_url: https://gg-constructora.github.io
