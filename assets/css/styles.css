@@ -415,6 +415,32 @@ a.contact-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 1.2rem 0; }
 .footer-bottom p { font-size: .85rem; color: #7FA6B2; }
 
+/* ---------- Botón flotante WhatsApp ---------- */
+.wa-float {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 90;
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: #25D366; color: #fff;
+  padding: .8rem 1.25rem; border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(37, 211, 102, .45);
+  font-family: var(--font-display); font-weight: 700; font-size: .95rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.wa-float:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 36px rgba(37, 211, 102, .55); }
+.wa-float::after {
+  content: ""; position: absolute; inset: 0; border-radius: 999px;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, .55);
+  animation: waPulse 2.4s ease-out infinite;
+}
+@keyframes waPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+  70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+@media (max-width: 640px) {
+  .wa-float { right: 1rem; bottom: 1rem; padding: .7rem 1.1rem; }
+  .wa-float span { display: none; }
+}
+
 /* ---------- Lightbox ---------- */
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
