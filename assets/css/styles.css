@@ -159,7 +159,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; }
 
 .hero-content { position: relative; z-index: 2; max-width: 900px; }
 .hero-logo {
-  width: clamp(120px, 17vw, 170px); margin: 0 auto 1.4rem;
+  width: clamp(120px, 17vw, 170px); height: auto; aspect-ratio: 1 / 1; object-fit: contain;
+  margin: 0 auto 1.4rem;
   /* halo suave blanco para que el logo a color resalte sobre el fondo oscuro */
   filter: drop-shadow(0 0 18px rgba(255,255,255,.45)) drop-shadow(0 12px 26px rgba(0,0,0,.45));
 }
