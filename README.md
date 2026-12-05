@@ -2,7 +2,7 @@
 
 ## Links
 
-| Qué | Link |
+| Sitio | Link |
 |---|---|
 | 🌐 Página web | https://gg-constructora.github.io |
 | 🔐 Panel de administración | https://gg-constructora.github.io/admin/ |
