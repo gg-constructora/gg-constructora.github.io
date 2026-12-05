@@ -1,5 +1,5 @@
 {
-  "claim": "CAPACIDAD PARA CONSTRUIR. VISIÓN PARA TRANSFORMAR.",
+  "claim": "CCAPACIDAD PARA CONSTRUIR. VISIÓN PARA TRANSFORMAR.",
   "slogan": "Espacios que hacen la diferencia",
   "heroImagen": "",
   "heroAlt": "Foto principal de la empresa",
@@ -44,10 +44,18 @@
   ],
   "misionTitulo": "Nuestra misión",
   "mision": [
-    { "punto": "Ofrecer productos y servicios de alta calidad." },
-    { "punto": "Construir relaciones duraderas con clientes y socios." },
-    { "punto": "Adoptar la innovación y la mejora continua." },
-    { "punto": "Crear valor sostenible." }
+    {
+      "punto": "Ofrecer productos y servicios de alta calidad."
+    },
+    {
+      "punto": "Construir relaciones duraderas con clientes y socios."
+    },
+    {
+      "punto": "Adoptar la innovación y la mejora continua."
+    },
+    {
+      "punto": "Crear valor sostenible."
+    }
   ],
   "visionTitulo": "Nuestra visión",
   "vision": "Convertirnos en un líder de confianza en el sector, creando valor sostenible y construyendo un futuro mejor a través de la innovación y la excelencia.",
@@ -80,10 +88,10 @@
       "texto": "Materiales certificados y documentados."
     }
   ],
-  "serviciosTitulo": "Nuestros servicios",
   "proyectosTitulo": "Proyectos",
   "proyectosIntro": "Una selección de trabajos que reflejan nuestro compromiso con la calidad.",
   "ctaTitulo": "CONSTRUYE CON CONFIANZA",
   "ctaTexto": "Asociate con nosotros para soluciones constructivas confiables y a tu medida. Construcción de calidad con precisión, eficiencia y confianza.",
-  "contactoTitulo": "Contactanos"
+  "contactoTitulo": "Contactanos",
+  "serviciosTitulo": "Nuestros servicios"
 }
