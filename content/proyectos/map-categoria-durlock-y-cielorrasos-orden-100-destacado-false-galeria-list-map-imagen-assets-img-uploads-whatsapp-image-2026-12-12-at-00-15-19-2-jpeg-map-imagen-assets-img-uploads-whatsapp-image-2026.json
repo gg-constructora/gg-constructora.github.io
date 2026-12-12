@@ -1,0 +1,24 @@
+{
+  "titulo": "ESPACIOS DEFINIDOS, TECHOS PERFECTOS.",
+  "categoria": "Durlock y cielorrasos",
+  "orden": 100,
+  "portada": "/assets/img/uploads/whatsapp-image-2026-12-12-at-02.27.47.jpeg",
+  "galeria": [
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-00.15.19-2.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-00.15.23-4.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-00.15.24-5.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.57-21.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-20.38.22-2-.jpeg"
+    }
+  ],
+  "destacado": false
+}
