@@ -1,0 +1,48 @@
+{
+  "titulo": "PISOS Y REVESTIMIENTOS CON ESTILO",
+  "categoria": "Pisos y revestimientos",
+  "orden": 100,
+  "portada": "/assets/img/uploads/whatsapp-image-2026-12-12-at-02.01.21.jpeg",
+  "galeria": [
+    {
+      "imagen": "/assets/img/uploads/13.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/12.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-20.39.56.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-20.39.57-1-.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-21.16.18.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-21.16.19-1-.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-21.16.20-1-.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-21.16.21-2-.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-00.15.20-3.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-12-at-08.48.07-2.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-20.44.56-1-.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-20.44.57.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-05-at-21.00.41-1-.jpeg"
+    }
+  ],
+  "destacado": false
+}
