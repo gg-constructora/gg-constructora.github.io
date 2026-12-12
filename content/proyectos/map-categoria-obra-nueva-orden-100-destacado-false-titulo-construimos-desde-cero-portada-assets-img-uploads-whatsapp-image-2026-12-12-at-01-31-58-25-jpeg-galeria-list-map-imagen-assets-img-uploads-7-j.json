@@ -1,0 +1,45 @@
+{
+  "titulo": "CONSTRUIMOS DESDE CERO",
+  "categoria": "Obra nueva",
+  "orden": 100,
+  "portada": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.58-25.jpeg",
+  "galeria": [
+    {
+      "imagen": "/assets/img/uploads/7.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-00.15.19.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.54-11.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.58-24.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.54-12.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.53-5.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/6.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.52-4.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/11.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.55-13.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-11-11-at-14.05.23-3.jpeg"
+    },
+    {
+      "imagen": "/assets/img/uploads/whatsapp-image-2026-12-12-at-01.31.53-6.jpeg"
+    }
+  ],
+  "destacado": false
+}
